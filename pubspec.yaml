@@ -1,0 +1,54 @@
+name: cluckracegame
+description: "Cluck Race - Casual grid puzzle farm game."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  webview_flutter: ^4.10.0
+  shared_preferences: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/Icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#F4C542"
+  adaptive_icon_foreground: "assets/Icon.png"
+  adaptive_icon_foreground_inset: 0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/barrel_asset.webp
+    - assets/bg1_asset.webp
+    - assets/bg2_asset.webp
+    - assets/bg3_asset.webp
+    - assets/big_basket_asset.webp
+    - assets/big_chicken_cage_asset.webp
+    - assets/big_storage_asset.webp
+    - assets/big_straw_asset.webp
+    - assets/coin_asset.webp
+    - assets/egg1_asset.webp
+    - assets/egg2_asset.webp
+    - assets/Game_Name.webp
+    - assets/Horizontal_Loading_Screen.webp
+    - assets/Icon.png
+    - assets/small_basket_asset.webp
+    - assets/small_chicken_cage_asset.webp
+    - assets/small_storage_asset.webp
+    - assets/small_straw_asset.webp
+    - assets/Vertical_Loading_Screen.webp
