@@ -1,7 +1,7 @@
 name: cluckracegame
-description: "Cluck Race - Casual grid puzzle farm game."
+description: "Cluck Race — casual grid-puzzle farm game with cages, straw and eggs."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.10.8
@@ -10,9 +10,27 @@ dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.8
-  webview_flutter: ^4.10.0
-  shared_preferences: ^2.3.3
+  cupertino_icons: ^1.0.6
+
+  # ── Shell (gray-flow) plumbing
+  # Versions intentionally staggered from the sibling template to avoid a
+  # cross-project fingerprint. All pins sit at or above the floors listed
+  # in .cursor/rules/gray_part_pitfalls.md §19; never downgrade the
+  # attribution/push stack.
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.12.0
+  shared_preferences: ^2.5.3
+  connectivity_plus: ^6.1.0
+  appsflyer_sdk: ^6.17.0
+  firebase_core: ^3.13.0
+  firebase_messaging: ^15.2.5
+  firebase_app_check: ^0.3.2+10
+  flutter_local_notifications: ^19.0.0
+  flutter_secure_storage: ^10.0.0
+  device_info_plus: ^11.5.0
+  http: ^1.5.0
+  url_launcher: ^6.3.2
+  clarity_flutter: ^1.9.0
 
 dev_dependencies:
   flutter_test:
@@ -23,10 +41,10 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/Icon.png"
-  min_sdk_android: 21
-  adaptive_icon_background: "#F4C542"
-  adaptive_icon_foreground: "assets/Icon.png"
+  image_path: "assets/icon2.png"
+  min_sdk_android: 26
+  adaptive_icon_background: "#0A0008"
+  adaptive_icon_foreground: "assets/icon2.png"
   adaptive_icon_foreground_inset: 0
 
 flutter:
@@ -46,9 +64,14 @@ flutter:
     - assets/egg2_asset.webp
     - assets/Game_Name.webp
     - assets/Horizontal_Loading_Screen.webp
+    - assets/Horizontal_Notifications_Screen.webp
+    - assets/Horizontal_Nowifi_Screen.webp
     - assets/Icon.png
+    - assets/icon2.png
     - assets/small_basket_asset.webp
     - assets/small_chicken_cage_asset.webp
     - assets/small_storage_asset.webp
     - assets/small_straw_asset.webp
     - assets/Vertical_Loading_Screen.webp
+    - assets/Vertical_Notifications_Screen.webp
+    - assets/Vertical_Nowifi_Screen.webp

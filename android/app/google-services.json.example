@@ -1,0 +1,20 @@
+{
+  "_comment": "Placeholder — replace with the real google-services.json downloaded from Firebase Console → Project Settings → Android app. The `package_name` MUST equal `com.cluckrace.cluckracegame`. Once dropped in as `google-services.json`, app/build.gradle.kts picks it up automatically.",
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "cluck-race-placeholder",
+    "storage_bucket": "cluck-race-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": { "package_name": "com.cluckrace.cluckracegame" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "REPLACE_ME" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

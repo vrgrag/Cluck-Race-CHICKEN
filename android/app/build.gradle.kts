@@ -4,34 +4,45 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // Flutter Gradle Plugin must apply after the Android + Kotlin plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Enable Google Services only once google-services.json is present. Lets
+// the module build cleanly before Firebase credentials land — the gate
+// call falls back to the native garden path automatically.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+val keystoreFile = rootProject.file("key.properties")
+val hasKeystore = keystoreFile.exists()
+if (hasKeystore) {
+    keystoreProperties.load(FileInputStream(keystoreFile))
 }
 
 android {
     namespace = "com.cluckrace.cluckracegame"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+
+    // Per TZ §6 — targetSdk 35, minSdk 26 (Android 8.0 is the lowest floor
+    // the current Firebase/AppsFlyer stack supports). compileSdk sits at
+    // 36 for plugin compatibility; do not lower it (see
+    // .cursor/rules/gray_part_pitfalls.md §2).
+    compileSdk = 36
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
+        // Required by flutter_local_notifications 18+ (java.time.*).
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         applicationId = "com.cluckrace.cluckracegame"
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        minSdk = 26
+        targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -51,10 +62,24 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

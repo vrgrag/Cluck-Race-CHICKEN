@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        cleartextTrafficPermitted=true is mandatory for this shell.
+        Partner push URLs are routinely delivered over HTTP (afsub.com,
+        redirect trackers, etc.); a "false" base silently kills every
+        cold-start push tap. See .cursor/rules/gray_part_pitfalls.md §17.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

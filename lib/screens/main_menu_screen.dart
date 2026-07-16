@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../game/assets.dart';
 import '../game/player_stats.dart';
+import '../lanes/trace.dart';
 import 'game_screen.dart';
 import 'webview_screen.dart';
 
@@ -18,6 +19,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
   @override
   void initState() {
     super.initState();
+    Trace.screen('menu');
     _loadStats();
   }
 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ (API 31) overrides for LaunchTheme.
+  • windowSplashScreenBackground   — fills the full screen with the same
+    dark tone as the icon background so there is no colour flash.
+  • windowSplashScreenAnimatedIcon — must be an AdaptiveIconDrawable;
+    ic_splash_logo.xml satisfies that requirement.
+  • windowSplashScreenIconBackgroundColor — suppresses the automatic
+    white circle Android would otherwise paint behind the icon.
+-->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/launch_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_bg</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive launcher icon — API 26+.
+  • background : solid color matching the edge pixels of icon2.png
+  • foreground : ic_launcher_foreground (icon2 raster) wrapped in <inset 14%>
+    so all four corners stay inside every mask shape (circle, squircle, teardrop).
+    Safe-zone math: 108dp canvas, 14% inset → 15.1dp margin each side
+    → effective area 77.8dp, well inside the 66dp guaranteed-visible zone.
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@color/ic_launcher_background"/>
-  <foreground>
-      <inset
-          android:drawable="@drawable/ic_launcher_foreground"
-          android:inset="0%" />
-  </foreground>
+    <background android:drawable="@color/launch_bg"/>
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_launcher_foreground"
+            android:inset="14%" />
+    </foreground>
 </adaptive-icon>

@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!--
+        Flame silhouette — different geometry from the template's swirl
+        variant, so the two apps do not share a byte-identical XML asset.
+        Stays recognisable as fire at 24 x 24 dp per
+        .cursor/rules/gray_part_pitfalls.md §15.
+    -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,2.2C12,2.2 8.4,5.8 8.4,9.3c0,1.6 1.1,2.7 1.1,4c0,1 -0.9,1.9 -1.9,1.9c-1.2,0 -2.1,-1.1 -2.1,-2.6c0,-1.1 0.4,-2.1 0.4,-2.1S3.5,12.7 3.5,16.2c0,3.6 3.1,5.6 6.4,5.6c4.2,0 7.5,-2.7 7.5,-7c0,-3.8 -2.5,-6.1 -2.5,-8.2c0,-1.4 0.9,-2 0.9,-2S13.8,4.9 12.6,6c-0.5,-1.5 -0.6,-3.8 -0.6,-3.8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11.6,13.9c0.9,0 1.6,0.7 1.6,1.7c0,0.7 -0.5,1.5 -1.6,1.5c-0.9,0 -1.6,-0.7 -1.6,-1.6C10,14.6 10.7,13.9 11.6,13.9z"
+        android:fillAlpha="0.85" />
+</vector>

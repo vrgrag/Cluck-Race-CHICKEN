@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../game/assets.dart';
 import '../game/game_engine.dart';
 import '../game/player_stats.dart';
+import '../lanes/trace.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key, this.startingLevel = 1});
@@ -34,6 +35,8 @@ class _GameScreenState extends State<GameScreen> {
     super.initState();
     _level = widget.startingLevel;
     _state = GameState(config: _generator.generate(_level));
+    Trace.screen('game');
+    Trace.tag('level', '$_level');
     _loadStats();
   }
 
@@ -53,9 +56,11 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _nextLevel() {
+    Trace.event('game_next_level');
     setState(() {
       _level += 1;
       _state = GameState(config: _generator.generate(_level));
+      Trace.tag('level', '$_level');
       _hoverCol = null;
       _hoverRow = null;
       _draggingPiece = null;

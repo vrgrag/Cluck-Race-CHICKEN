@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "771808211574",
+    "project_id": "cluck-race",
+    "storage_bucket": "cluck-race.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:771808211574:android:4702adebe6a0538e072557",
+        "android_client_info": {
+          "package_name": "com.cluckrace.cluckracegame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDYhddyCGP6Hz3ijujpMDhpr2jArj29lM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
